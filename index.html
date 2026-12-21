@@ -157,19 +157,19 @@ footer .slogan{font-size:15px; color:var(--navy); margin-bottom:6px}
 
       <details class="opt">
         <summary>계산 기준 바꾸기 (선택)</summary>
-        <p class="hint">기본은 많이 쓰이는 만세력 앱과 같은 방식이에요. 다른 기준으로 보고 싶을 때만 바꾸세요.</p>
-        <label class="l" for="zi">밤 11시~자정 사이에 태어났다면</label>
+        <p class="hint">기본 설정은 그대로 쓰셔도 돼요. 날짜가 바뀌는 시각이나 시간 보정 방식을 바꾸고 싶을 때만 선택해 주세요.</p>
+        <label class="l" for="zi">사주에서 날짜가 바뀌는 시각</label>
         <select id="zi">
-          <option value="2" selected>자정(0시)부터 다음 날로 봅니다 (기본)</option>
-          <option value="1">밤 11시부터 다음 날로 봅니다</option>
+          <option value="2" selected>자정(0시)부터 다음 날로 봐요 (기본)</option>
+          <option value="1">밤 11시부터 다음 날로 봐요</option>
         </select>
         <label class="l" for="city">시간 보정</label>
         <select id="city"></select>
-        <p class="hint">한국 시계는 동경 135도 기준이라 실제 해의 위치보다 약 30분 빨라요. 기본은 전국 공통으로 약 30분을 빼고, '지역별'을 고르면 태어난 지역의 경도에 맞춰 빼요(서울 약 32분, 부산 약 24분). '보정 안 함'은 입력한 시각을 그대로 써요.</p>
+        <p class="hint">기본 설정에서는 태어난 시각에서 약 30분을 빼요. '지역별'을 고르면 빼는 시간이 달라져요(서울 약 32분, 부산 약 24분). '보정 안 함'을 고르면 입력한 시각을 그대로 써요.</p>
       </details>
 
       <button class="btn" type="submit">내 사주 글자와 오행 보기</button>
-      <p class="privacy">🔒 <span>입력한 생년월일·시간은 <b>이 기기(브라우저) 안에서만 계산</b>해요. 이 도구는 이 정보를 저장하거나 전송하지 않아요.</span></p>
+      <p class="privacy">🔒 <span>입력한 출생 정보(생년월일·시간, 고른 경우 지역)는 <b>이 기기(브라우저) 안에서만 계산</b>해요. 이 도구는 입력한 정보를 저장하거나 전송하지 않아요.</span></p>
       <div class="err" id="err" role="alert"></div>
     </form>
   </section>
@@ -192,7 +192,7 @@ footer .slogan{font-size:15px; color:var(--navy); margin-bottom:6px}
     <div class="card videos">
       <h2 class="serif"><span class="dot"></span>사주캐스터 영상으로 더 알아보기</h2>
       <a href="https://youtu.be/PaTllxHzvNI" target="_blank" rel="noopener noreferrer"><span class="ep">1편</span><span class="t">2027년 정미년, 누구에게는 기회이고 누구에게는 시련인 이유</span></a>
-      <a href="https://youtu.be/QFQIU2Ou1DE" target="_blank" rel="noopener noreferrer"><span class="ep">2편</span><span class="t">2027년 정미년, 내 사주에 없던 불이 들어온다면?</span></a>
+      <a href="https://youtu.be/QFQIU2Ou1DE" data-show-from="2026-12-25T00:00:00+09:00" hidden target="_blank" rel="noopener noreferrer"><span class="ep">2편</span><span class="t">2027년 정미년, 내 사주에 없던 불이 들어온다면?</span></a>
     </div>
 
     <button class="btn ghost" type="button" id="again">다시 입력하기</button>
@@ -209,7 +209,7 @@ footer .slogan{font-size:15px; color:var(--navy); margin-bottom:6px}
         <li>음력 날짜는 <b>한국천문연구원 기준 한국 음력</b>으로 양력으로 바꿉니다. (중국 음력과 날짜가 다른 경우가 있습니다)</li>
         <li><b>일주·시주(자시 포함)</b>는 시간을 보정한 시각으로 정합니다. 기본은 한국 공통 동경 127.5도 기준으로 지금 한국 시계에서 약 30분을 뺍니다. 「계산 기준 바꾸기」에서 지역별 경도 보정(서울 약 −32분, 부산 약 −24분)이나 보정 안 함을 고를 수 있습니다. 균시차는 적용하지 않습니다. <b>년주·월주</b>는 보정 없이 태어난 순간과 절입 시각을 비교해 정합니다.</li>
         <li>밤 11시~자정 사이 출생은 기본적으로 <b>그날의 일주</b>로 보고(자정부터 다음 날), 시주는 자시로 봅니다. 「계산 기준 바꾸기」에서 밤 11시부터 다음 날로 보는 방식도 고를 수 있습니다.</li>
-        <li>이 기본 기준은 널리 쓰이는 만세력 앱과 가상의 생년월일 11건을 대조해 같은 결과가 나오도록 맞췄습니다.</li>
+        <li>가상의 출생 정보 11건을 기본 설정(자정 기준·동경 127.5도 보정)으로 계산했을 때, 비교한 만세력 앱과 결과가 모두 같았어요. 날짜가 바뀌는 시각이나 시간 보정 기준이 다른 만세력과는 결과가 다를 수 있어요.</li>
         <li>1954~1961년 한국 표준시(UTC+8:30)와 과거 서머타임 기간은 국제 시간대 자료에 따라 자동으로 반영합니다. 이 시기 출생자는 만세력마다 결과가 다를 수 있습니다.</li>
         <li>계산 범위: 1930년~2049년, 한국 출생 기준.</li>
       </ul>
@@ -217,7 +217,7 @@ footer .slogan{font-size:15px; color:var(--navy); margin-bottom:6px}
     <details>
       <summary>개인정보</summary>
       <ul>
-        <li>입력하신 생년월일·시간은 이 기기(브라우저) 안에서만 계산에 쓰이며, 서버로 전송되거나 저장되지 않습니다.</li>
+        <li>입력하신 출생 정보(생년월일·시간, 고른 경우 지역)는 이 기기(브라우저) 안에서만 계산에 쓰이며, 서버로 전송되거나 저장되지 않습니다.</li>
         <li>다만 웹페이지를 제공하는 과정에서, 출생정보와 무관한 일반 접속 기록(IP 주소 등)이 호스팅 회사(GitHub)에 남을 수 있습니다.</li>
         <li>이 페이지에는 방문 통계나 광고 추적 장치가 없습니다. 외부 글꼴·외부 스크립트도 불러오지 않습니다.</li>
       </ul>

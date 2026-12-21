@@ -162,7 +162,12 @@
           bf + a.month + '(' + pillar(a.month).ko + ')월, 그 이후라면 ' + af + b.month + '(' + pillar(b.month).ko + ')월이에요.');
       }
       if (sect === 1) notes.push('밤 11시 이후에 태어났다면 일주가 다음 날로 넘어갈 수 있어요.');
-      else if (lon !== null) notes.push('자정 직후(시계로 0시~0시 30분쯤)에 태어났다면 지역 보정 때문에 일주가 전날로 잡힐 수 있어요.');
+      else if (lon !== null) {
+        // 그날 낮 12시 기준 실제 보정 분 (1954~61년·서머타임 시기에는 30분과 다름)
+        var nAbs = seoulClockToUtc(sy, sm, sd, 12, 0).utc, nClock = Date.UTC(sy, sm - 1, sd, 12, 0);
+        var nCorr = Math.round((nAbs + lon * 4 * 60000 - nClock) / 60000);
+        if (nCorr < 0) notes.push('이 설정에서는 자정이 지난 뒤 약 ' + (-nCorr) + '분 안에 태어났다면, 태어난 날을 나타내는 두 글자(일주)가 전날 기준으로 나올 수 있어요.');
+      }
     }
 
     // 배합 검사 (계산 기준 A)

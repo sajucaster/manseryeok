@@ -112,6 +112,11 @@
     if (r.error) { $('err').textContent = r.error; $('result').style.display = 'none'; return; }
     render(r, input);
   });
+  // 공개 예약 영상 링크는 공개일부터 보여 준다
+  Array.prototype.forEach.call(document.querySelectorAll('[data-show-from]'), function (a) {
+    if (Date.now() >= Date.parse(a.getAttribute('data-show-from'))) a.hidden = false;
+  });
+
   $('again').addEventListener('click', function () {
     $('result').style.display = 'none';
     $('inputCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
